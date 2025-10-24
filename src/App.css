@@ -1,38 +1,137 @@
-.App {
+body {
+  background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0;
+}
+
+.id-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.id-card {
+  position: relative;
+  width: 320px;
+  padding: 20px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: float 3s ease-in-out infinite;
+}
+
+.glow-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #2196f3, #21cbf3, #64b5f6, #2196f3);
+  background-size: 300% 300%;
+  z-index: 0;
+  animation: glowMove 6s linear infinite;
+  filter: blur(8px);
+  opacity: 0.4;
+}
+
+.card-header {
+  position: relative;
+  z-index: 1;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.school-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.school-name {
+  font-size: 20px;
+  margin-top: 8px;
+  color: #0d47a1;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.card-body {
+  position: relative;
+  z-index: 1;
+  margin-top: 15px;
+  text-align: left;
+}
+
+.info-section p {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.card-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.edit-button,
+.btn-save,
+.btn-cancel {
+  background: linear-gradient(135deg, #2196f3, #21cbf3);
   color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+.edit-button:hover,
+.btn-save:hover,
+.btn-cancel:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.btn-cancel {
+  background: #b0bec5;
+  margin-left: 10px;
+}
+
+.edit-form input {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+@keyframes glowMove {
+  0% {
+    background-position: 0% 50%;
   }
-  to {
-    transform: rotate(360deg);
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
   }
 }
